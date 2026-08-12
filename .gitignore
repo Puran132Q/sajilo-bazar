@@ -1,0 +1,13 @@
+.env
+
+# Sensitive configuration files
+database.php
+mail_config.php
+esewa_config.php
+
+# Local/editor files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
