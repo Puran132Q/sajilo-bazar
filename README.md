@@ -1,126 +1,159 @@
-# Sajilo Bazar — PHP + MySQL E-Commerce
+# 🛒 Sajilo Bazar
 
-A fully functional e-commerce application with customer storefront and admin panel.
+A PHP + MySQL based e-commerce web application with a customer storefront and an admin management panel.
 
----
-
-## 🚀 Quick Setup (XAMPP/WAMP)
-
-### Step 1 — Copy Files
-Place the `sajilo_bazar/` folder inside your web root:
-- XAMPP: `C:/xampp/htdocs/sajilo_bazar/`
-- WAMP:  `C:/wamp64/www/sajilo_bazar/`
-
-### Step 2 — Start Services
-Open XAMPP Control Panel → Start **Apache** and **MySQL**.
-
-### Step 3 — Database (Auto-Setup)
-The database creates itself automatically on first visit.
-Just open your browser and go to:
-```
-http://localhost/sajilo_bazar/
-```
-The app will auto-create the `sajilo_bazar` database, tables, categories, and sample products.
-
-### Step 4 — Fix Admin Password (IMPORTANT!)
-Visit this URL once after first run:
-```
-http://localhost/sajilo_bazar/setup.php
-```
-You should see "✅ Setup complete!" — then delete `setup.php` for security.
+Sajilo Bazar is designed to provide a simple and convenient online shopping experience for customers while allowing administrators to manage products, categories, users, and orders efficiently.
 
 ---
 
-## 🔐 Login Credentials
+## 📌 Project Overview
 
-### Admin Login
-| Field    | Value                      |
-|----------|----------------------------|
-| URL      | http://localhost/sajilo_bazar/login.php |
-| Email    | admin@sajilobazar.com      |
-| Password | admin123                   |
+Sajilo Bazar is a full-featured academic e-commerce project developed using PHP and MySQL.
 
-After login you are **automatically redirected** to the Admin Panel.
+The platform provides:
 
-### Admin Panel Direct URL
-```
-http://localhost/sajilo_bazar/admin/
-```
-
-### Test Customer Login
-Register a new account at:
-```
-http://localhost/sajilo_bazar/register.php
-```
+- Customer registration and authentication
+- Product browsing and searching
+- Product categories and filtering
+- Shopping cart and wishlist
+- Product reviews
+- Checkout and order management
+- Cash on Delivery (COD)
+- eSewa sandbox payment integration
+- Email OTP verification
+- Admin dashboard for managing the platform
 
 ---
 
-## eSewa Test Payment Credentials
-| Field        | Value        |
-|--------------|--------------|
-| eSewa ID     | 9806800001   |
-| Password     | Nepal@123    |
-| Token/MPIN   | 123456       |
+## 🚀 Features
+
+### 👤 Customer Features
+
+- User Registration
+- User Login & Logout
+- Email OTP Verification
+- Forgot & Reset Password
+- User Profile Management
+- Browse Products
+- Product Categories
+- Product Search
+- Product Filtering
+- Product Sorting
+- Shopping Cart
+- Wishlist
+- Product Reviews
+- Order Placement
+- Order History
+- Order Details
+- Cash on Delivery
+- eSewa Sandbox Payment
+
+### 🔐 Admin Features
+
+- Admin Authentication
+- Admin Dashboard
+- Product Management
+- Add Products
+- Edit Products
+- Delete Products
+- Category Management
+- Order Management
+- Customer/User Management
+- View Orders
+- Manage Products and Categories
 
 ---
 
-## 📁 File Structure
-```
-sajilo_bazar/
+## 💳 Payment Integration
+
+Sajilo Bazar includes:
+
+- **Cash on Delivery (COD)**
+- **eSewa Sandbox Payment Gateway**
+
+The eSewa integration uses transaction verification and HMAC-SHA256 based signature handling.
+
+> eSewa sandbox/test credentials are not included in this repository. Use the credentials provided by eSewa for your local testing environment.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| PHP | Backend development |
+| MySQL | Database |
+| HTML5 | Web structure |
+| CSS3 | Styling |
+| Bootstrap | Responsive UI |
+| JavaScript | Client-side functionality |
+| PHPMailer | Email/OTP functionality |
+| eSewa API | Payment integration |
+| Apache | Local web server |
+| XAMPP | Local development environment |
+| Git & GitHub | Version control |
+
+---
+
+## 📁 Project Structure
+
+```text
+sajilo-bazar/
+│
 ├── admin/
-│   ├── index.php              # Admin dashboard
-│   ├── add_product.php        # Add & list products
-│   ├── edit_product.php       # Edit product
-│   ├── delete_product.php     # Delete product
-│   ├── orders.php             # Manage orders
-│   ├── users.php              # View customers
-│   └── admin_categories.php   # Manage categories
-├── assets/images/products/    # Product image uploads
-├── database.php               # DB connection (edit credentials here)
-├── database.sql               # Manual import alternative
-├── setup.php                  # Run once to fix admin password → then delete
-├── index.php                  # Homepage
-├── login.php                  # Login (auto-redirects admin → admin panel)
-├── register.php
-├── logout.php
+│   ├── index.php
+│   ├── add_product.php
+│   ├── edit_product.php
+│   ├── delete_product.php
+│   ├── orders.php
+│   ├── users.php
+│   └── admin_categories.php
+│
+├── assets/
+│   └── images/
+│       └── products/
+│
+├── PHPMailer/
+│
+├── ajax_cart.php
+├── ajax_wishlist.php
 ├── cart.php
-├── checkout.php               # Checkout with eSewa + COD
-├── esewa_success.php          # eSewa callback (success)
-├── esewa_failure.php          # eSewa callback (failure)
-├── esewa_helper.php           # eSewa HMAC signature
-├── esewa_config.php           # eSewa credentials
-├── orders.php                 # Customer order history
+├── categories.php
+├── category.php
+├── checkout.php
+├── contact.php
+├── esewa_failure.php
+├── esewa_helper.php
+├── esewa_success.php
+├── footer.php
+├── forgot_password.php
+├── header.php
+├── index.php
+├── login.php
+├── logout.php
+├── migrate.php
 ├── order_detail.php
+├── orders.php
 ├── product.php
-├── category.php               # Category listing with sort
-├── categories.php             # All categories
-├── search.php                 # Search + filter + sort
 ├── profile.php
+├── register.php
+├── reset_password.php
+├── search.php
+├── setup.php
+├── sitemap.php
+├── verify_otp.php
 ├── wishlist.php
-├── header.php / footer.php
-├── style.css
-└── script.js
-```
+│
+├── database.sql
+├── README.md
+├── SETUP.md
+├── script.js
+└── style.css
 
----
 
-## ⚙️ Database Config
-Edit `database.php` if your MySQL credentials differ:
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');   // change if needed
-define('DB_PASS', '');       // change if needed
-define('DB_NAME', 'sajilo_bazar');
-```
+## 👨‍💻 Developer
 
----
+**Puran Chaudhary**  
+B.Sc. CSIT Student | Web Developer
 
-## ✅ What's Fixed in This Version
-- Sort by Category groups products visually under category headers
-- Sort A→Z / Z→A (case-insensitive) on search + category pages
-- eSewa payment: order is written to DB **only after** payment is verified
-- COD order uses atomic transaction with rollback on error
-- Cart is preserved if eSewa payment fails or is cancelled
-- Duplicate eSewa callback handled gracefully
-- Loading spinner on checkout submit button
-- Minimum amount guard for eSewa (Rs. 10)
+GitHub: https://github.com/Puran132Q
